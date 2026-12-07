@@ -76,3 +76,10 @@ desktop.ini
 !/data/evaluation/reports/agent_baseline_v1.json
 !/data/evaluation/reports/agent_baseline_validation_v1.json
 !/data/evaluation/reports/rag_baseline_v1_k3_20261010T143304_819842Z.json
+
+# V1.7 frontend dependency/build/test output
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.vite/

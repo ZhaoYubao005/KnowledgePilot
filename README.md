@@ -471,3 +471,12 @@ Workflow 的只读检索遇到明确临时连接/超时错误时有限重试；`
 ```
 
 [源码教学包](docs/engineering/v1.6-source-handoff.md) · [验收与限制](docs/engineering/v1.6-validation.md)。
+
+## V1.7 Web UI 开发候选
+
+新增 `frontend/` 本地中文工作台：Session 多轮对话、Workflow/Agent 切换、真实执行轨迹与检索证据、UTF-8 TXT 知识库管理、深浅色和响应式布局。后端沿用正式 v1.6.0，浏览器使用 `/api` 同源代理，无生产 Mock 或伪流式输出。
+
+启动后端后，在 frontend 目录执行 `npm ci`、`npm run dev`，访问 http://127.0.0.1:5173。
+完整启动、构建、浏览器验收和部署边界见 [前端说明](frontend/README.md)。
+[源码交接](docs/engineering/v1.7-source-handoff.md) · [测试证据](docs/engineering/v1.7-validation.md)。
+本地受控使用，尚未具备公网生产部署条件；本分支不创建 v1.7.0 Tag。
