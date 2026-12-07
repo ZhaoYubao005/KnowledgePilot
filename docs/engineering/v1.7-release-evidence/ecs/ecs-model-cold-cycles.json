@@ -1,0 +1,58 @@
+{
+  "scope": "dedicated_local_ollama_forced_cold_cycles",
+  "settings": {
+    "max_loaded_models": 1,
+    "num_parallel": 1
+  },
+  "status": "passed",
+  "checks": [
+    {
+      "cycle": 1,
+      "operation": "/api/chat",
+      "http": 200,
+      "seconds": 8.109,
+      "resident_models": 1,
+      "passed": true
+    },
+    {
+      "cycle": 1,
+      "operation": "/api/embed",
+      "http": 200,
+      "seconds": 5.656,
+      "resident_models": 1,
+      "passed": true
+    },
+    {
+      "cycle": 2,
+      "operation": "/api/chat",
+      "http": 200,
+      "seconds": 6.781,
+      "resident_models": 1,
+      "passed": true
+    },
+    {
+      "cycle": 2,
+      "operation": "/api/embed",
+      "http": 200,
+      "seconds": 3.766,
+      "resident_models": 1,
+      "passed": true
+    },
+    {
+      "cycle": 3,
+      "operation": "/api/chat",
+      "http": 200,
+      "seconds": 4.828,
+      "resident_models": 1,
+      "passed": true
+    },
+    {
+      "cycle": 3,
+      "operation": "/api/embed",
+      "http": 200,
+      "seconds": 3.687,
+      "resident_models": 1,
+      "passed": true
+    }
+  ]
+}

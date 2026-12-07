@@ -1,0 +1,10 @@
+{
+  "type": "correlated_summary_not_original_raw_log",
+  "time": "2026-12-07T19:26:44+08:00",
+  "scope": "original_model_host_11434_final_ECS_probe",
+  "status": "failed",
+  "operation": "/api/embed",
+  "upstream_http": 500,
+  "error": "CUDA shared object initialization failed; runner exit 0xc0000409",
+  "mitigation": "dedicated_model_host_11437_max_loaded_1_parallel_1"
+}

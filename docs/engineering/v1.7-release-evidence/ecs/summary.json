@@ -2,8 +2,8 @@
   "status": "passed_private_runtime",
   "release_commit": "c50e12b48a00cbb25845bf735a0ca22db45243bd",
   "runtime_python_files_verified": 58,
-  "real_http_requests": 30,
-  "real_http_checks": 23,
+  "real_http_requests": 46,
+  "real_http_checks": 35,
   "browser_main_passed": 3,
   "browser_restart_passed": 1,
   "browser_restore_passed": 1,
@@ -15,5 +15,11 @@
   "offline_image_archive_bytes": 226218293,
   "final_backend_passed": 627,
   "final_backend_skipped": 1,
-  "final_frontend_passed": 31
+  "final_frontend_passed": 31,
+  "final_model_host_port": 11437,
+  "final_max_loaded_models": 1,
+  "final_num_parallel": 1,
+  "dedicated_browser_passed": 3,
+  "cold_load_checks_passed": 6,
+  "late_original_model_host_failure_recorded": true
 }

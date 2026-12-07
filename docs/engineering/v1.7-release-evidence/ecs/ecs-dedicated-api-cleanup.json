@@ -1,0 +1,78 @@
+{
+  "scope": "real_private_http_model_index_memory_tools",
+  "phase": "cleanup",
+  "time_utc": "2026-12-07T11:34:38.595794+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "persisted_session_turns",
+      "passed": true
+    },
+    {
+      "name": "persisted_document",
+      "passed": true
+    },
+    {
+      "name": "persisted_vector_rag",
+      "passed": true
+    },
+    {
+      "name": "restored_document_update",
+      "passed": true
+    },
+    {
+      "name": "owned_document_deleted",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "route": "/sessions/{id}",
+      "status": 200,
+      "request_id": "9f3b373bcbc04e429b8a23dcaac72796"
+    },
+    {
+      "method": "GET",
+      "route": "/documents",
+      "status": 200,
+      "request_id": "5de8c4142265446c9f985a37f4dff905"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "31565dd787ca4ac292c264d678f5cbaa"
+    },
+    {
+      "method": "PUT",
+      "route": "/documents/{id}",
+      "status": 200,
+      "request_id": "b2faa56ef03843409476c0a855a37680"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "b66e121a84c74b08a502e46298bd0931"
+    },
+    {
+      "method": "DELETE",
+      "route": "/documents/{id}",
+      "status": 200,
+      "request_id": "16710847c874475488bf49c1ea6f741f"
+    },
+    {
+      "method": "GET",
+      "route": "/documents",
+      "status": 200,
+      "request_id": "f21c425fb14543ca8621a1a351b99f8e"
+    },
+    {
+      "method": "DELETE",
+      "route": "/sessions/{id}",
+      "status": 200,
+      "request_id": "5274916b281b40198cc084b90e2ab95e"
+    }
+  ]
+}

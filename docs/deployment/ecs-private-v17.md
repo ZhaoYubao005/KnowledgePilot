@@ -6,7 +6,7 @@
 
 源码 `config.py` 从同一 `KP_OLLAMA_BASE_URL` 派生 `/api/chat`、`/api/embed`；`llm/transport.py` 使用现有Ollama JSON协议，不发送第三方API Key。Embedding请求model=bge-m3、input=text，要求有限数值向量；聊天需要messages、stream=false和工具/结构化输出能力。OpenAI兼容聊天端点不等于兼容Ollama Embedding，不能直接替换为第三方云API。
 
-选择已有SSH公钥认证连接，不引入收费网络产品：开发机Ollama继续只监听127.0.0.1:11434；SSH `-R 127.0.0.1:11435:127.0.0.1:11434` 将ECS回环端口转到开发机。ECS `GatewayPorts no`，隧道身份由现有SSH密钥认证；不要开放公网11434或11435。API经该隧道同时访问聊天和Embedding，模型参数/工具协议保持原样，无需修改应用。开发机休眠、断网或Ollama退出会使服务模型不可用，SSH keepalive只检测断线，不保证模型可用。
+选择已有SSH公钥认证连接，不引入收费网络产品：为ECS单独启动复用现有模型文件的开发机Ollama，监听127.0.0.1:11437，限制OLLAMA_MAX_LOADED_MODELS=1、OLLAMA_NUM_PARALLEL=1；原11434服务保留。SSH `-R 127.0.0.1:11435:127.0.0.1:11437` 将ECS回环端口转到开发机。ECS `GatewayPorts no`，隧道身份由现有SSH密钥认证；不要开放公网11434或11435。API经该隧道同时访问聊天和Embedding，模型参数/工具协议保持原样，无需修改应用。开发机休眠、断网或Ollama退出会使服务模型不可用，SSH keepalive只检测断线，不保证模型可用。
 
 部署API与Web容器采用Linux host network，以访问回环隧道；API明确绑定127.0.0.1:8000，Nginx明确绑定127.0.0.1:8080，未发布Docker公网端口。host network减少网络隔离，容器能访问宿主其他本地端口；结合非root UID、drop ALL capabilities、no-new-privileges、只读根文件系统、专用数据挂载、资源限制使用。若服务器有其他敏感本地服务，须先复核，必要时另做专用桥接转发，不能无条件推广为多租户隔离方案。
 
@@ -43,10 +43,12 @@ sudo ufw status verbose
 
 ## 3. 隧道、数据与启动
 
-在开发机保持一个终端运行：
+在开发机先保持一个终端运行专用模型宿主（不拉取模型），再在另一个终端保持隧道：
 
 ```powershell
-./scripts/ecs/tunnel.ps1 -SshHost <已有SSH别名或用户@IP> -IdentityFile <本机密钥文件路径>
+./scripts/ecs/start_model_host.ps1
+# 另一个终端；本次已配置别名knowledgepilot-ecs，可不重复传IdentityFile
+./scripts/ecs/tunnel.ps1 -SshHost <已有SSH别名或用户@IP> -IdentityFile <本机密钥文件路径> -OllamaPort 11437 -LocalWebPort 18080
 ```
 
 以上角括号是待授权的连接参数，不是可运行的服务器地址；没有这些信息时连接验收BLOCKED。
@@ -113,3 +115,9 @@ backup先停止本专用Compose项目并确认无running容器，再归档全数
 补充真实HTTP验收：`python scripts/ecs/verify_api.py --base http://127.0.0.1:18080/api --phase prepare --state <私有新状态文件> --evidence <新证据文件>`；服务重启后执行phase verify，恢复新目录后再次verify，最后cleanup仅清理该状态文件记录的自有资料。不要将状态文件、storageState或备份提交到公开仓库。
 
 附加浏览器工具/重启验收位于frontend/tests/ecs.spec.ts，显式设置KP_ECS_E2E_URL、KP_ECS_E2E_STAGE=prepare、KP_ECS_E2E_OUTPUT私有目录及KP_ECS_SSH_HOST已配置别名；恢复后用同一输出目录及stage=restored复验。未配置ECS时明确跳过，不当作默认本地通过。
+
+## 模型冷启动稳定性补充
+
+最终冷加载复核又在原11434实例复现bge-m3 CUDA初始化崩溃（2026-12-07 19:26:44 +08:00，上游500）。未用重试掩盖该失败，也未修改已发布应用。采用进程隔离的专用11437宿主、一次只驻留一个模型和单请求处理，复用原模型权重，不覆盖/关闭原GUI服务；启动时仅释放本任务使用模型的缓存，不删除文件。受控演示期间避免其他11434/GPU任务争抢资源。
+
+可复现冷启动验收：`python scripts/ecs/verify_model_cold.py --cycles 3 --output <独立证据JSON>`。该脚本仅允许专用11437回环端口，每次先卸载缓存，再实际调用聊天或Embedding，检查1024维、模型回答和/api/ps驻留数。不会下载模型或重试挑选答案。单模型设置见[Ollama官方FAQ](https://github.com/ollama/ollama/blob/main/docs/faq.mdx)。这是一项经有限冷启动和真实ECS业务复验的运行参数缓解，不声称修复CUDA驱动本身。
