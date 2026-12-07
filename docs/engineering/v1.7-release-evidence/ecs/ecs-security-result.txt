@@ -1,0 +1,26 @@
+Existing UFW rules before activation:
+Added user rules (see 'ufw status' for running firewall):
+(None)
+Rules updated
+Rules updated (v6)
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                   # SSH key authentication; private KnowledgePilot
+22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH key authentication; private KnowledgePilot
+
+Deployment key: agent/X11 forwarding and PTY disabled; required TCP tunnels retained
+permitrootlogin yes
+pubkeyauthentication yes
+passwordauthentication no
+gatewayports no
+allowtcpforwarding yes

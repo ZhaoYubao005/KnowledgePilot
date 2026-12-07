@@ -1,0 +1,6 @@
+# Build frontend/dist on the developer machine first. No Node build on ECS.
+FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY deploy/ecs/nginx.conf /etc/nginx/nginx.conf
+COPY frontend/dist/ /usr/share/nginx/html/
+USER 101:101
+ENTRYPOINT ["nginx", "-g", "daemon off;"]

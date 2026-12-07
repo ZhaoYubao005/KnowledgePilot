@@ -1,0 +1,9 @@
+{
+  "scope": "real_ollama_chat_and_embedding_only",
+  "status": "passed",
+  "time_utc": "2026-12-07T11:02:41.026809+00:00",
+  "chat_model": "gemma4:e2b",
+  "embed_model": "bge-m3",
+  "dimensions": 1024,
+  "note": "Does not prove indexing, RAG, session memory or tool calling."
+}

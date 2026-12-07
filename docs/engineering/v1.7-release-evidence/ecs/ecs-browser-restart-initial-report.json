@@ -1,0 +1,238 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/ecs.spec.ts",
+      "--reporter=json",
+      "--workers=1",
+      "--retries=0"
+    ],
+    "configFile": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/lenovo/.codex/.chatgpt-projects/g-p-6a9c0574f0648191afc307eb07a1456b/KnowledgePilot-v17/frontend/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/lenovo/.codex/.chatgpt-projects/g-p-6a9c0574f0648191afc307eb07a1456b/KnowledgePilot-v17/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/lenovo/.codex/.chatgpt-projects/g-p-6a9c0574f0648191afc307eb07a1456b/KnowledgePilot-v17/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests",
+        "snapshotDir": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "browserName": "chromium",
+          "channel": "msedge",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "screenshot": "only-on-failure",
+          "trace": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ecs.spec.ts",
+      "file": "ecs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real ECS: automatic tool trace and browser restore after service restart",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3760,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m\"execute_tool\"\u001b[39m\nReceived array: \u001b[31m[\"initialize\", \"decide\", \"tool\", \"generate\", \"finish\"]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m\"execute_tool\"\u001b[39m\nReceived array: \u001b[31m[\"initialize\", \"decide\", \"tool\", \"generate\", \"finish\"]\u001b[39m\n    at C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests\\ecs.spec.ts:32:22",
+                    "location": {
+                      "file": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests\\ecs.spec.ts",
+                      "column": 22,
+                      "line": 32
+                    },
+                    "snippet": " \u001b[90m 30 |\u001b[39m   expect(data\u001b[33m.\u001b[39mroute)\u001b[33m.\u001b[39mtoBe(\u001b[32m'tool'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   expect(data\u001b[33m.\u001b[39mtool_result)\u001b[33m.\u001b[39mtoBe(\u001b[35m42\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m   expect(data\u001b[33m.\u001b[39mtrace)\u001b[33m.\u001b[39mtoContain(\u001b[32m'execute_tool'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'assistant-message'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'42'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'执行详情'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'工具结果'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests\\ecs.spec.ts",
+                        "column": 22,
+                        "line": 32
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m\"execute_tool\"\u001b[39m\nReceived array: \u001b[31m[\"initialize\", \"decide\", \"tool\", \"generate\", \"finish\"]\u001b[39m\n\n  30 |   expect(data.route).toBe('tool');\n  31 |   expect(data.tool_result).toBe(42);\n> 32 |   expect(data.trace).toContain('execute_tool');\n     |                      ^\n  33 |   await expect(page.getByTestId('assistant-message')).toContainText('42');\n  34 |   await page.getByText('执行详情', { exact: true }).last().click();\n  35 |   await expect(page.getByText('工具结果', { exact: true })).toBeVisible();\n    at C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests\\ecs.spec.ts:32:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T11:06:24.607Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\test-results\\ecs-real-ECS-automatic-too-f79df-store-after-service-restart\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\test-results\\ecs-real-ECS-automatic-too-f79df-store-after-service-restart\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests\\ecs.spec.ts",
+                    "column": 22,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "69a0d0500d0adcc1bdee-765931780dcf8380f353",
+          "file": "ecs.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "real ECS: browser session restored from offline backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Only runs after fresh-directory restore",
+                  "location": {
+                    "file": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests\\ecs.spec.ts",
+                    "line": 49,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T11:06:29.523Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Only runs after fresh-directory restore",
+                      "location": {
+                        "file": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\frontend\\tests\\ecs.spec.ts",
+                        "line": 49,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "69a0d0500d0adcc1bdee-f8ae25c16af4ca198c94",
+          "file": "ecs.spec.ts",
+          "line": 48,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T11:06:24.062Z",
+    "duration": 6216.682,
+    "expected": 0,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

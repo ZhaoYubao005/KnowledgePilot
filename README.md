@@ -1,3 +1,5 @@
+> 正式功能版本 **v1.7.0**（Web UI & Product Experience）。[封版说明](docs/engineering/v1.7-release.md) · [前端启动](frontend/README.md) · [ECS私有部署验收](docs/deployment/ecs-v17-status.md) · [部署复现手册](docs/deployment/ecs-private-v17.md)。下文保留既有后端演进说明；当前版本边界以以上报告为准。
+
 # KnowledgePilot
 
 KnowledgePilot 是一个用于学习和实践大语言模型应用开发的本地项目。项目从本地 Ollama 对话逐步扩展到文档检索、RAG、Tool Calling 和受控 Agent Loop，并保持每个版本的能力边界清晰、可验证。

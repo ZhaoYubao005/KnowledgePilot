@@ -1,0 +1,19 @@
+{
+  "status": "passed_private_runtime",
+  "release_commit": "c50e12b48a00cbb25845bf735a0ca22db45243bd",
+  "runtime_python_files_verified": 58,
+  "real_http_requests": 30,
+  "real_http_checks": 23,
+  "browser_main_passed": 3,
+  "browser_restart_passed": 1,
+  "browser_restore_passed": 1,
+  "backup_sha256": "8c9414f6ab6c22db842ff6f34fef91b7bc77ade2bf2f73301a79fda20c790056",
+  "billing_console_audit": "BLOCKED_no_console_authority",
+  "cloud_security_group_audit": "NOT_VERIFIED",
+  "cloud_old_keypair_object_cleanup": "NOT_VERIFIED",
+  "offline_image_archive_sha256": "115dd45ea4623a3f0508ae82bf4cfa1a3311e63c8473390a5dac26d90913f4fd",
+  "offline_image_archive_bytes": 226218293,
+  "final_backend_passed": 627,
+  "final_backend_skipped": 1,
+  "final_frontend_passed": 31
+}

@@ -1,0 +1,8 @@
+**
+!frontend/
+!frontend/dist/
+!frontend/dist/**
+!frontend/Dockerfile.production
+!deploy/
+!deploy/ecs/
+!deploy/ecs/nginx.conf

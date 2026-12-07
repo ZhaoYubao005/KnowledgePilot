@@ -1,0 +1,29 @@
+{
+  "scope": "developer_external_tcp_probe",
+  "results": [
+    {
+      "port": 22,
+      "tcp_open": true
+    },
+    {
+      "port": 8000,
+      "tcp_open": true
+    },
+    {
+      "port": 8080,
+      "tcp_open": true
+    },
+    {
+      "port": 11434,
+      "tcp_open": true
+    },
+    {
+      "port": 11435,
+      "tcp_open": true
+    },
+    {
+      "port": 11436,
+      "tcp_open": true
+    }
+  ]
+}

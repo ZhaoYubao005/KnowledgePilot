@@ -40,6 +40,10 @@ scripts/run_hybrid_baseline_v13.py -text
 
 # Linux launch scripts must also survive a Windows checkout.
 scripts/linux/*.sh text eol=lf
+scripts/ecs/*.sh text eol=lf
+deploy/ecs/*.conf text eol=lf
+docs/engineering/v1.7-release-evidence/*.txt -text whitespace=-trailing-space,-blank-at-eof
+docs/engineering/v1.7-release-evidence/ecs/*.txt -text whitespace=-trailing-space,-blank-at-eof
 
 # Preserve verbatim V1.7 CLI evidence, including renderer padding.
 docs/engineering/v1.7-frontend-build.txt -text whitespace=-trailing-space,-blank-at-eof

@@ -1,0 +1,40 @@
+{
+  "scope": "real_private_http_model_index_memory_tools",
+  "phase": "verify",
+  "time_utc": "2026-12-07T11:10:00.009376+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "persisted_session_turns",
+      "passed": true
+    },
+    {
+      "name": "persisted_document",
+      "passed": true
+    },
+    {
+      "name": "persisted_vector_rag",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "route": "/sessions/{id}",
+      "status": 200,
+      "request_id": "220a896f0a7b4d92a52959915f9c2816"
+    },
+    {
+      "method": "GET",
+      "route": "/documents",
+      "status": 200,
+      "request_id": "a0176ae7af254925929fec8b13eca735"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "e7a59ee43fb649b886e96a2046c8cc57"
+    }
+  ]
+}

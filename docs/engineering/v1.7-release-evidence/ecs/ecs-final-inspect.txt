@@ -1,0 +1,53 @@
+NAME                               IMAGE                       COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+knowledgepilot-v17-private-api-1   knowledgepilot-api:v1.7.0   "python -m uvicorn k…"   api       3 minutes ago    Up 3 minutes (healthy)   
+knowledgepilot-v17-private-web-1   knowledgepilot-web:v1.7.0   "nginx -g 'daemon of…"   web       12 minutes ago   Up 3 minutes (healthy)   
+CONTAINER ID   NAME                               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O   BLOCK I/O    PIDS
+05fe1c9f700f   knowledgepilot-v17-private-api-1   0.10%     99.88MiB / 1.074GiB   9.08%     0B / 0B   0B / 254kB   12
+16030fc275ef   knowledgepilot-v17-private-web-1   0.00%     2.086MiB / 128MiB     1.63%     0B / 0B   0B / 0B      2
+/knowledgepilot-v17-private-api-1 user=10001:10001 privileged=false readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] oom=false restart=unless-stopped
+/knowledgepilot-v17-private-web-1 user=101:101 privileged=false readonly=true capdrop=["ALL"] security=["no-new-privileges:true"] oom=false restart=unless-stopped
+Python 3.11.18
+WARNING: The directory '/home/app/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      128        127.0.0.1:11435      0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:40463      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:40763      0.0.0.0:*          
+LISTEN 0      2048       127.0.0.1:8000       0.0.0.0:*          
+LISTEN 0      511        127.0.0.1:8080       0.0.0.0:*          
+LISTEN 0      128             [::]:22            [::]:*          
+               total        used        free      shared  buff/cache   available
+Mem:            1736         463          82           2        1190        1079
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        40G  5.1G   33G  14% /
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                   # SSH key authentication; private KnowledgePilot
+22/tcp (v6)                ALLOW IN    Anywhere (v6)              # SSH key authentication; private KnowledgePilot
+
+{"time_utc": "2026-12-07T11:11:44.108631+00:00", "level": "INFO", "event": "upstream_complete", "request_id": "6a259112a5f94397bc9a60003c50c8cc", "duration_ms": 100.675, "operation": "embedding"}
+{"time_utc": "2026-12-07T11:11:44.128201+00:00", "level": "INFO", "event": "request_complete", "request_id": "6a259112a5f94397bc9a60003c50c8cc", "route": "/documents/{document_id}", "method": "PUT", "status": 200, "duration_ms": 141.479}
+{"time_utc": "2026-12-07T11:11:44.435831+00:00", "level": "INFO", "event": "upstream_complete", "request_id": "5d8291c13f8648248fca23c7fe8af09a", "duration_ms": 98.28, "operation": "embedding"}
+{"time_utc": "2026-12-07T11:11:45.158351+00:00", "level": "INFO", "event": "request_complete", "request_id": "2839d42c3817465dbfedf9ee91984bd1", "route": "/health", "method": "GET", "status": 200, "duration_ms": 1.04}
+{"time_utc": "2026-12-07T11:11:46.234673+00:00", "level": "INFO", "event": "upstream_complete", "request_id": "5d8291c13f8648248fca23c7fe8af09a", "duration_ms": 1795.673, "operation": "llm"}
+{"time_utc": "2026-12-07T11:11:46.236305+00:00", "level": "INFO", "event": "request_complete", "request_id": "5d8291c13f8648248fca23c7fe8af09a", "route": "/workflow/chat", "method": "POST", "status": 200, "duration_ms": 1905.555}
+{"time_utc": "2026-12-07T11:11:46.437382+00:00", "level": "INFO", "event": "request_complete", "request_id": "a5fdf3f6280a4b54920b76b2e1b1ffaa", "route": "/documents/{document_id}", "method": "DELETE", "status": 200, "duration_ms": 20.851}
+{"time_utc": "2026-12-07T11:11:46.605666+00:00", "level": "INFO", "event": "request_complete", "request_id": "6ec2ab861fbf4b26a9a989704a551b5f", "route": "/documents", "method": "GET", "status": 200, "duration_ms": 1.538}
+{"time_utc": "2026-12-07T11:11:46.770174+00:00", "level": "INFO", "event": "request_complete", "request_id": "d0096fb455de46b79cf8baa4b71d7f70", "route": "/sessions/{session_id}", "method": "DELETE", "status": 200, "duration_ms": 5.884}
+{"time_utc": "2026-12-07T11:12:15.472043+00:00", "level": "INFO", "event": "request_complete", "request_id": "7b8780f242bd4aabbccba9f418333715", "route": "/health", "method": "GET", "status": 200, "duration_ms": 0.702}
+{"time_utc": "2026-12-07T11:12:45.767867+00:00", "level": "INFO", "event": "request_complete", "request_id": "a763a6104f094a8fb6d25d9c2995e1cc", "route": "/health", "method": "GET", "status": 200, "duration_ms": 0.629}
+{"time_utc": "2026-12-07T11:13:16.057540+00:00", "level": "INFO", "event": "request_complete", "request_id": "d123c8b4a6744d5993d560cdc18c4128", "route": "/health", "method": "GET", "status": 200, "duration_ms": 0.599}
+{"time_utc": "2026-12-07T11:13:46.353218+00:00", "level": "INFO", "event": "request_complete", "request_id": "0f1cee106ec246349d35ab91d2d06008", "route": "/health", "method": "GET", "status": 200, "duration_ms": 0.635}
+{"time_utc": "2026-12-07T11:14:16.648422+00:00", "level": "INFO", "event": "request_complete", "request_id": "c94cc123fa5248a0b0a00904ff4b31fc", "route": "/health", "method": "GET", "status": 200, "duration_ms": 0.562}
+{"time_utc": "2026-12-07T11:14:46.951753+00:00", "level": "INFO", "event": "request_complete", "request_id": "f1850b17ca9f4eb5b2be31f8c5a19a9c", "route": "/health", "method": "GET", "status": 200, "duration_ms": 0.585}
+Exposed key absent from active authorized_keys; new restricted key is active

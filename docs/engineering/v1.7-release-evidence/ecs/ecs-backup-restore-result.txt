@@ -1,0 +1,32 @@
+ Container knowledgepilot-v17-private-web-1  Stopping
+ Container knowledgepilot-v17-private-web-1  Stopped
+ Container knowledgepilot-v17-private-api-1  Stopping
+ Container knowledgepilot-v17-private-api-1  Stopped
+{"raw_documents/cc0c6efa-ca2e-4382-a814-0605a78fb3f8/ecs-owned-probe.txt": "871a5eae4d59ea66664e5e07cf707c8c3b8ad462e4aa59dfd982382da0852e50", "sessions.sqlite3": "5cf2606b5a23cacd6249d50fc31943c4de4d60cca302e83f3fc1d0a89c0e7a03", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/data_level0.bin": "41b1d6558680207762d59e507f9dcba0cb9fbbd4c23c79e14025206d3742e17f", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/length.bin": "e48d2312214564fcf45df6c8ad4cd9c85750c8b6ff536524bf7cd3be2d4c532b", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "vector_store/chroma.sqlite3": "ff64ff8e26dc17425e6f1a959e34cc3e0acfa02590395b5e94ee4586953ea949"}
+ Container knowledgepilot-v17-private-api-1  Starting
+ Container knowledgepilot-v17-private-api-1  Started
+ Container knowledgepilot-v17-private-api-1  Waiting
+ Container knowledgepilot-v17-private-api-1  Healthy
+ Container knowledgepilot-v17-private-web-1  Starting
+ Container knowledgepilot-v17-private-web-1  Started
+{"raw_documents/cc0c6efa-ca2e-4382-a814-0605a78fb3f8/ecs-owned-probe.txt": "871a5eae4d59ea66664e5e07cf707c8c3b8ad462e4aa59dfd982382da0852e50", "sessions.sqlite3": "5cf2606b5a23cacd6249d50fc31943c4de4d60cca302e83f3fc1d0a89c0e7a03", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/data_level0.bin": "41b1d6558680207762d59e507f9dcba0cb9fbbd4c23c79e14025206d3742e17f", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/length.bin": "e48d2312214564fcf45df6c8ad4cd9c85750c8b6ff536524bf7cd3be2d4c532b", "vector_store/2b175226-6acb-46a0-ae27-4878707630b0/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "vector_store/chroma.sqlite3": "ff64ff8e26dc17425e6f1a959e34cc3e0acfa02590395b5e94ee4586953ea949"}
+Restored to a fresh path only. No live data or Compose binding changed.
+ Container knowledgepilot-v17-private-web-1  Stopping
+ Container knowledgepilot-v17-private-web-1  Stopped
+ Container knowledgepilot-v17-private-api-1  Stopping
+ Container knowledgepilot-v17-private-api-1  Stopped
+{"scope": "real_ollama_chat_and_embedding_only", "status": "passed", "time_utc": "2026-12-07T11:08:56.112041+00:00", "chat_model": "gemma4:e2b", "embed_model": "bge-m3", "dimensions": 1024, "note": "Does not prove indexing, RAG, session memory or tool calling."}
+ Container knowledgepilot-v17-private-api-1  Recreate
+ Container knowledgepilot-v17-private-api-1  Recreated
+ Container knowledgepilot-v17-private-api-1  Starting
+ Container knowledgepilot-v17-private-api-1  Started
+ Container knowledgepilot-v17-private-api-1  Waiting
+ Container knowledgepilot-v17-private-api-1  Healthy
+ Container knowledgepilot-v17-private-web-1  Starting
+ Container knowledgepilot-v17-private-web-1  Started
+NAME                               IMAGE                       COMMAND                  SERVICE   CREATED         STATUS                                     PORTS
+knowledgepilot-v17-private-api-1   knowledgepilot-api:v1.7.0   "python -m uvicorn k…"   api       6 seconds ago   Up 5 seconds (healthy)                     
+knowledgepilot-v17-private-web-1   knowledgepilot-web:v1.7.0   "nginx -g 'daemon of…"   web       6 minutes ago   Up Less than a second (health: starting)   
+600 root root 26886 /srv/kp-backups/v17-acceptance-20261207.tar.gz
+8c9414f6ab6c22db842ff6f34fef91b7bc77ade2bf2f73301a79fda20c790056  /srv/kp-backups/v17-acceptance-20261207.tar.gz
+[{"Type":"bind","Source":"/srv/knowledgepilot-v17-restored-20261207/data","Destination":"/app/data","Mode":"","RW":true,"Propagation":"rprivate"}]

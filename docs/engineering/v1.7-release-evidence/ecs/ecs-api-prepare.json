@@ -1,0 +1,86 @@
+{
+  "scope": "real_private_http_model_index_memory_tools",
+  "phase": "prepare",
+  "time_utc": "2026-12-07T11:04:49.845335+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "real_chat",
+      "passed": true
+    },
+    {
+      "name": "real_memory",
+      "passed": true
+    },
+    {
+      "name": "real_embedding_index",
+      "passed": true
+    },
+    {
+      "name": "real_rag_evidence",
+      "passed": true
+    },
+    {
+      "name": "workflow_explicit_tool",
+      "passed": true
+    },
+    {
+      "name": "real_model_auto_tool_route",
+      "passed": true
+    },
+    {
+      "name": "tool_failure_is_explicit",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "route": "/sessions",
+      "status": 201,
+      "request_id": "e927a44ae597444fa9c52608d0fd0199"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "be04128433f342239fa0d887e507dfdc"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "339c4da53e8f4ee78404788a1ee478f9"
+    },
+    {
+      "method": "POST",
+      "route": "/documents",
+      "status": 201,
+      "request_id": "6ba3e0d1b0b543f8b8d7039392007afa"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "85bda727545d40edbfb0d6818458a23c"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "8cae052604204a98950fe30b98827fc0"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "190c2e45025b421ea67b33e9bc67c65e"
+    },
+    {
+      "method": "POST",
+      "route": "/workflow/chat",
+      "status": 200,
+      "request_id": "638c74d0eba0408bbf0a2b0458129202"
+    }
+  ]
+}

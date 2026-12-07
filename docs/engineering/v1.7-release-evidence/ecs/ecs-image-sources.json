@@ -1,0 +1,14 @@
+[
+  {
+    "repository": "library/python",
+    "tag": "3.11-slim",
+    "digest": "sha256:807598ca5fc229ee3c3df79960185d05138befcd43ebc337d0a0ac3d19612285",
+    "blob_host": "production.cloudfront.docker.com"
+  },
+  {
+    "repository": "nginxinc/nginx-unprivileged",
+    "tag": "stable-alpine",
+    "digest": "sha256:e2a8fca8aa356d66159aaf8a877a9c126773635adf210503eefaaeaffeed6ad7",
+    "blob_host": "production.cloudfront.docker.com"
+  }
+]

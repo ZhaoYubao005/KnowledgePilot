@@ -1,0 +1,14 @@
+ Container knowledgepilot-v17-private-web-1  Stopping
+ Container knowledgepilot-v17-private-web-1  Stopped
+ Container knowledgepilot-v17-private-api-1  Stopping
+ Container knowledgepilot-v17-private-api-1  Stopped
+{"scope": "real_ollama_chat_and_embedding_only", "status": "passed", "time_utc": "2026-12-07T11:11:09.151140+00:00", "chat_model": "gemma4:e2b", "embed_model": "bge-m3", "dimensions": 1024, "note": "Does not prove indexing, RAG, session memory or tool calling."}
+ Container knowledgepilot-v17-private-api-1  Recreate
+ Container knowledgepilot-v17-private-api-1  Recreated
+ Container knowledgepilot-v17-private-api-1  Starting
+ Container knowledgepilot-v17-private-api-1  Started
+ Container knowledgepilot-v17-private-api-1  Waiting
+ Container knowledgepilot-v17-private-api-1  Healthy
+ Container knowledgepilot-v17-private-web-1  Starting
+[{"Type":"bind","Source":"/srv/knowledgepilot-v17/data","Destination":"/app/data","Mode":"","RW":true,"Propagation":"rprivate"}]
+ Container knowledgepilot-v17-private-web-1  Started

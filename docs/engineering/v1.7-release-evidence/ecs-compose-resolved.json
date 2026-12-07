@@ -1,0 +1,128 @@
+{
+  "name": "knowledgepilot-v17-private",
+  "services": {
+    "api": {
+      "restart": "unless-stopped",
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 1.5,
+      "command": [
+        "python",
+        "-m",
+        "uvicorn",
+        "knowledge_pilot.api.app:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--workers",
+        "1"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "ANONYMIZED_TELEMETRY": "False",
+        "KP_CHAT_MODEL": "gemma4:e2b",
+        "KP_DATA_DIR": "/app/data",
+        "KP_EMBED_MODEL": "bge-m3",
+        "KP_OLLAMA_BASE_URL": "http://127.0.0.1:11435",
+        "KP_OLLAMA_READ_TIMEOUT_SECONDS": "180",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "image": "knowledgepilot-api:v1.7.0",
+      "init": true,
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      },
+      "mem_limit": "1153433600",
+      "network_mode": "host",
+      "pids_limit": 192,
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:size=96m,mode=1777,noexec,nosuid"
+      ],
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/srv/knowledgepilot-v17/data",
+          "target": "/app/data",
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3)"
+        ],
+        "timeout": "5s",
+        "interval": "30s",
+        "retries": 3,
+        "start_period": "45s"
+      }
+    },
+    "web": {
+      "restart": "unless-stopped",
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 0.25,
+      "command": null,
+      "entrypoint": [
+        "nginx",
+        "-g",
+        "daemon off;"
+      ],
+      "image": "knowledgepilot-web:v1.7.0",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "3",
+          "max-size": "5m"
+        }
+      },
+      "mem_limit": "134217728",
+      "network_mode": "host",
+      "pids_limit": 32,
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:size=32m,mode=1777,noexec,nosuid"
+      ],
+      "user": "101:101",
+      "depends_on": {
+        "api": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:8080/"
+        ],
+        "timeout": "5s",
+        "interval": "30s",
+        "retries": 3
+      }
+    }
+  }
+}

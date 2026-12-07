@@ -1,11 +1,12 @@
 FROM python:3.11-slim
+ARG PIP_INDEX_URL=https://pypi.org/simple
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     KP_DATA_DIR=/app/data
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN python -m pip install --no-cache-dir . \
+RUN python -m pip install --index-url "$PIP_INDEX_URL" --no-cache-dir . \
     && useradd --create-home --uid 10001 app \
     && mkdir -p /app/data \
     && chown app:app /app/data

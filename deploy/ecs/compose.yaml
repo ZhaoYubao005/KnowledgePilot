@@ -1,0 +1,64 @@
+name: knowledgepilot-v17-private
+services:
+  api:
+    image: ${KP_API_IMAGE:-knowledgepilot-api:v1.7.0}
+    # Native Linux only. The SSH reverse tunnel is host-loopback, never public.
+    network_mode: host
+    user: "10001:10001"
+    command: ["python", "-m", "uvicorn", "knowledge_pilot.api.app:app", "--host", "127.0.0.1", "--port", "8000", "--workers", "1"]
+    environment:
+      KP_DATA_DIR: /app/data
+      KP_OLLAMA_BASE_URL: http://127.0.0.1:11435
+      KP_CHAT_MODEL: ${KP_CHAT_MODEL:-gemma4:e2b}
+      KP_EMBED_MODEL: bge-m3
+      KP_OLLAMA_READ_TIMEOUT_SECONDS: "180"
+      ANONYMIZED_TELEMETRY: "False"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - type: bind
+        source: ${KP_ECS_ROOT:?set an initialized dedicated root}/data
+        target: /app/data
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs: ["/tmp:size=96m,mode=1777,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1100m
+    cpus: 1.5
+    pids_limit: 192
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+  web:
+    image: ${KP_WEB_IMAGE:-knowledgepilot-web:v1.7.0}
+    network_mode: host
+    user: "101:101"
+    entrypoint: [nginx, -g, "daemon off;"]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 32
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: "3"}

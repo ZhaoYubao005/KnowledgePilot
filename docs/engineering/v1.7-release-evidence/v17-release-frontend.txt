@@ -1,0 +1,13 @@
+
+> knowledgepilot-web@1.7.0-dev test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/lenovo/.codex/.chatgpt-projects/g-p-6a9c0574f0648191afc307eb07a1456b/KnowledgePilot-v17/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  18:15:00
+   Duration  9.11s (environment 49%, setup 28%, import 18%, tests 3%, transform 2%)
+

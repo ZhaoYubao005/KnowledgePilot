@@ -1,0 +1,32 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/sessions",
+    "status": 201,
+    "request_id": "73aa02145ff94998bbf0860261eb2ad8"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workflow/chat",
+    "status": 200,
+    "request_id": "b6478fe551484576ab94902574280fec"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sessions",
+    "status": 201,
+    "request_id": "0778359325bb4308967d327df41ac4a4"
+  },
+  {
+    "method": "POST",
+    "path": "/api/chat",
+    "status": 200,
+    "request_id": "5cbca5d06bdb4a888dad14c5916c9795"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sessions",
+    "status": 201,
+    "request_id": "7b36495270344b919b0ae5fdbb78c671"
+  }
+]

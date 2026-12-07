@@ -1,0 +1,39 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  738.8kB
+
+Step 1/5 : FROM nginxinc/nginx-unprivileged:stable-alpine
+ ---> a779c83850dc
+Step 2/5 : COPY deploy/ecs/nginx.conf /etc/nginx/nginx.conf
+ ---> 57b67dab933c
+Step 3/5 : COPY frontend/dist/ /usr/share/nginx/html/
+ ---> b5c874b1467c
+Step 4/5 : USER 101:101
+ ---> Running in 0e91c51783a2
+ ---> Removed intermediate container 0e91c51783a2
+ ---> 85a2d2575467
+Step 5/5 : ENTRYPOINT ["nginx", "-g", "daemon off;"]
+ ---> Running in d19a2e55b5b7
+ ---> Removed intermediate container d19a2e55b5b7
+ ---> 47546f22c49a
+Successfully built 47546f22c49a
+Successfully tagged knowledgepilot-web:v1.7.0
+sha256:8259353558448ff7242890fd187d03c8366c305dd8d9430b31ac0720d149b32e amd64 279065111
+sha256:47546f22c49a47dffcf891c9590572ae141b85bf722f3bd8a4e0e9dda171e91c amd64 61703383
+{"scope": "real_ollama_chat_and_embedding_only", "status": "passed", "time_utc": "2026-12-07T11:02:41.026809+00:00", "chat_model": "gemma4:e2b", "embed_model": "bge-m3", "dimensions": 1024, "note": "Does not prove indexing, RAG, session memory or tool calling."}
+{"scope": "real_ollama_chat_and_embedding_only", "status": "passed", "time_utc": "2026-12-07T11:02:42.463049+00:00", "chat_model": "gemma4:e2b", "embed_model": "bge-m3", "dimensions": 1024, "note": "Does not prove indexing, RAG, session memory or tool calling."}
+ Container knowledgepilot-v17-private-api-1  Creating
+ Container knowledgepilot-v17-private-api-1  Created
+ Container knowledgepilot-v17-private-web-1  Creating
+ Container knowledgepilot-v17-private-web-1  Created
+ Container knowledgepilot-v17-private-api-1  Starting
+ Container knowledgepilot-v17-private-api-1  Started
+ Container knowledgepilot-v17-private-api-1  Waiting
+ Container knowledgepilot-v17-private-api-1  Healthy
+ Container knowledgepilot-v17-private-web-1  Starting
+ Container knowledgepilot-v17-private-web-1  Started
+NAME                               IMAGE                       COMMAND                  SERVICE   CREATED         STATUS                                     PORTS
+knowledgepilot-v17-private-api-1   knowledgepilot-api:v1.7.0   "python -m uvicorn k…"   api       6 seconds ago   Up 5 seconds (healthy)                     
+knowledgepilot-v17-private-web-1   knowledgepilot-web:v1.7.0   "nginx -g 'daemon of…"   web       5 seconds ago   Up Less than a second (health: starting)   

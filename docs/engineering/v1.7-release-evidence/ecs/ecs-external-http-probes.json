@@ -1,0 +1,31 @@
+{
+  "scope": "developer_external_http_probe",
+  "results": [
+    {
+      "port": 8000,
+      "http_response": null,
+      "result": "TimeoutError"
+    },
+    {
+      "port": 8080,
+      "http_response": null,
+      "result": "TimeoutError"
+    },
+    {
+      "port": 11434,
+      "http_response": null,
+      "result": "TimeoutError"
+    },
+    {
+      "port": 11435,
+      "http_response": null,
+      "result": "TimeoutError"
+    },
+    {
+      "port": 11436,
+      "http_response": null,
+      "result": "TimeoutError"
+    }
+  ],
+  "limitation": "TCP handshake alone was ambiguous in this client network; no claim that socket-open means an application is public."
+}
