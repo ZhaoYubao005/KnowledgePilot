@@ -1,0 +1,201 @@
+{
+  "schema": "kp_v17_browser_v1",
+  "status": "passed",
+  "time_utc": "2026-12-07T02:07:18.432101+00:00",
+  "scope": "browser_real_api_sqlite_chroma_simulated_model_http",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 201,
+      "request_id": "d6625bbf520a455292e66651aa0a5fe5"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow/chat",
+      "status": 200,
+      "request_id": "21eafd6f29be4b5395e609f25050f4cf"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow/chat",
+      "status": 200,
+      "request_id": "2146e7ce1636494083cafdb52d735999"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sessions/tf5DzxkW22aSDA_w1x-gAlq8epw9oFJQ3IzGKE-r_ek",
+      "status": 200,
+      "request_id": "0511407645794dce90b9561b85f089a9"
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "request_id": "b4a83159d5364144987684a7600d691a"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/documents/dd45521f-b29d-4249-bbb6-8fad69d1dc90",
+      "status": 200,
+      "request_id": "edcaa4713f6f4fefbe818f8946d595b8"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow/chat",
+      "status": 200,
+      "request_id": "f13e02bc57144751878a46e99cce6541"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/documents/dd45521f-b29d-4249-bbb6-8fad69d1dc90",
+      "status": 200,
+      "request_id": "76b2164f71734f358865abe813686b59"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 201,
+      "request_id": "98ec02c97a014c62ad0b97234f235226"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "status": 200,
+      "request_id": "538dedd71e784c9b8b279d9b9aca9db1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 201,
+      "request_id": "5928b1f89031460599fbeeb09630c7c4"
+    }
+  ],
+  "test_exit_code": 0,
+  "cleanup": {
+    "vite_stopped": true,
+    "api_stopped": true,
+    "fixture_closed": true,
+    "temporary_store_removed": true
+  },
+  "versions": {
+    "fastapi": "0.141.1",
+    "chromadb": "1.5.9",
+    "requests": "2.34.2",
+    "node": "v26.3.0",
+    "playwright": "1.65.2"
+  },
+  "sha256": {
+    "scripts\\verify_v17_browser.py": "b26ff73360ce47581d9ef13127382a0a6fdd5ef7992b242b30c71a29cd2369bf",
+    "frontend\\tests\\real.spec.ts": "daaa155e85b37b643f639c3b86c1629640388780d56c3c571795969fddadf789",
+    "frontend\\package-lock.json": "9598d8fa8a8ff9e58fd50ab26858e0d821f5259c2080efb4beb318ce912b76da",
+    "frontend\\vite.config.ts": "31c1c1bd2d0919e7dfcca77d3262599e5fd83ba7ab0a74b895b4fe69136863a6",
+    "frontend\\playwright.config.ts": "708cce9bcd09474096ed74cc6bf4ab53a4306e33e97977c7444dbde4cd90ea00",
+    "frontend\\src\\api.test.ts": "5faf425f8ca5f2ca1f1d1c9a86a1229407437c3e223e38ac0b36be5cfbd665b4",
+    "frontend\\src\\api.ts": "f36ad8a1f31657ade7df6ad28d3d55b0f855aab42146d1e7b59080d3b53d093b",
+    "frontend\\src\\App.test.tsx": "d3d634b54b5de13dc543082b38752b91641c8ef7abbf3a02374a8ecd3b894ccc",
+    "frontend\\src\\App.tsx": "e5cbb208c9dc8160052c871b16246c60c25dcbc81eb49d2d6a21b0f857b81401",
+    "frontend\\src\\main.tsx": "4abfd500c49817f63375594415fb28894a7986e07aae01a712f455eeac3aefb3",
+    "frontend\\src\\session-list.test.ts": "1c2e93bb56cc36a870a651770c54a92dd66261b0392fecbb2fb962f2361376eb",
+    "frontend\\src\\session-list.ts": "3fe8c726a48ee79bfd77012e1659070d4eb317969329971d17facb1d267fc978",
+    "frontend\\src\\styles.css": "0e641eb4bbd82d71d7d799bfb5eaab9f31b8c4a163e6b32aa5154e1e13201d93",
+    "frontend\\src\\test-setup.ts": "ace51ddf220516380965ca2e146ee99b1024f32578c033689c32f834de4baab0",
+    "frontend\\src\\types.ts": "3a8d0192f3e14012f50f9c9a99013922854798f19f398a1fbc7b5ac6209e316a"
+  },
+  "source_head": "6cbebf62ffc237f933b06849e8f53c5925938bf4",
+  "source_dirty": true,
+  "openapi_paths": [
+    "/chat",
+    "/documents",
+    "/documents/{document_id}",
+    "/health",
+    "/sessions",
+    "/sessions/{session_id}",
+    "/workflow/chat"
+  ],
+  "test_stats": {
+    "startTime": "2026-12-07T02:07:23.475Z",
+    "duration": 6541.024,
+    "expected": 2,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "upstream_requests": [
+    {
+      "path": "/api/chat",
+      "structured": false,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "message_count": 2,
+      "history_user_count": 0,
+      "current_query_sha256": "a2bb7ac257e296875d41aa7281e5a6ef4f4cada2fff26a39befe461e445bb125",
+      "messages_sha256": "7b8cf4b3d0e9c354730e49271143cdf3bc51c9a793af12f87c655ede51a4d275",
+      "answer_derivation": "acknowledgement",
+      "history_fact_present": false
+    },
+    {
+      "path": "/api/chat",
+      "structured": false,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "user"
+      ],
+      "message_count": 4,
+      "history_user_count": 1,
+      "current_query_sha256": "c50e7aa0175a8c22f0a00170846050425cdd1b04c36b8e42a7bbf38b182abf94",
+      "messages_sha256": "5b89bfe8c4c08dbf6e1824754ede1f23cad61248ff425d2a2efd7c7a95525293",
+      "answer_derivation": "received_user_history",
+      "history_fact_present": true
+    },
+    {
+      "path": "/api/embed",
+      "input_sha256": "cd8ec0c9fc350d70539f1995af753f5734c4563ea6c85c28411531cab3e956dd",
+      "delayed_past_timeout": false
+    },
+    {
+      "path": "/api/embed",
+      "input_sha256": "2f2c3583981a255bfa446d45979de52dde466f8db3b51c2adb826d924d0ff2bd",
+      "delayed_past_timeout": false
+    },
+    {
+      "path": "/api/embed",
+      "input_sha256": "b9734f05e6bade7335dbae5be711c7cf45ebcd7a632cd791c635aab210b70aed",
+      "delayed_past_timeout": false
+    },
+    {
+      "path": "/api/chat",
+      "structured": false,
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "message_count": 3,
+      "history_user_count": 0,
+      "current_query_sha256": "b9734f05e6bade7335dbae5be711c7cf45ebcd7a632cd791c635aab210b70aed",
+      "messages_sha256": "d130a05816a96a04feab44c71e0a8442be7cf5c66b2a3e119400f2e7f8ce3227",
+      "answer_derivation": "received_evidence",
+      "history_fact_present": false
+    },
+    {
+      "path": "/api/chat",
+      "structured": false,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "message_count": 2,
+      "history_user_count": 0,
+      "current_query_sha256": "603f702768c72f2fcc733960479bccbdebbb5bf2227a08cf759f35ff48254890",
+      "messages_sha256": "87bda424a332269af5614d63ab019708b0d5bb2f9c131c52a2c0fe97a8843a93",
+      "answer_derivation": "received_current_query",
+      "history_fact_present": false
+    }
+  ],
+  "artifacts": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\docs\\engineering\\v1.7-browser-simulated-artifacts"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/sessions",
+    "status": 201,
+    "request_id": "2a062f2180e24d76b5fdd88a31c3ffda"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workflow/chat",
+    "status": 200,
+    "request_id": "b1d9dbe663224bad8d6d3fbe88d88a53"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workflow/chat",
+    "status": 200,
+    "request_id": "b75ef33cb08446cf835f507cbf911660"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/sessions/WXukgUn2m-8gwOa1TgArexeJKsbyYCsAoSkMM61c23I",
+    "status": 200,
+    "request_id": "beb728081ae64f979d5b853ae0bf6496"
+  },
+  {
+    "method": "POST",
+    "path": "/api/documents",
+    "status": 201,
+    "request_id": "8381205df2ed454e9e4066b9184e6789"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/documents/27798f85-d17f-4618-b913-247a19b298d6",
+    "status": 200,
+    "request_id": "f5a403ceb87d4280926592c54f3c6853"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workflow/chat",
+    "status": 200,
+    "request_id": "bb06b9f07b7b4a07b31689474b7b68fa"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/documents/27798f85-d17f-4618-b913-247a19b298d6",
+    "status": 200,
+    "request_id": "d62369cd8aed45c4ac7d5b206a8ef54b"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sessions",
+    "status": 201,
+    "request_id": "c82748d30a824a6fa38f8687e3514a11"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workflow/chat",
+    "status": 200,
+    "request_id": "d341ce5d9fe04448bf3657c8dd4564c4"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sessions",
+    "status": 201,
+    "request_id": "e13b9633495f4c8aaded72f1aa525e08"
+  },
+  {
+    "method": "POST",
+    "path": "/api/chat",
+    "status": 200,
+    "request_id": "d8f91fb43ee54ffe9ab6943347ab89b0"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sessions",
+    "status": 201,
+    "request_id": "4fdc0ec4127d49e48d332711e0186276"
+  }
+]

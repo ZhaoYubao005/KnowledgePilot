@@ -1,0 +1,142 @@
+{
+  "schema": "kp_v17_browser_v1",
+  "status": "passed",
+  "time_utc": "2026-12-07T02:07:45.784901+00:00",
+  "scope": "browser_real_api_sqlite_chroma_real_host_ollama",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 201,
+      "request_id": "2a062f2180e24d76b5fdd88a31c3ffda"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow/chat",
+      "status": 200,
+      "request_id": "b1d9dbe663224bad8d6d3fbe88d88a53"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow/chat",
+      "status": 200,
+      "request_id": "b75ef33cb08446cf835f507cbf911660"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sessions/WXukgUn2m-8gwOa1TgArexeJKsbyYCsAoSkMM61c23I",
+      "status": 200,
+      "request_id": "beb728081ae64f979d5b853ae0bf6496"
+    },
+    {
+      "method": "POST",
+      "path": "/api/documents",
+      "status": 201,
+      "request_id": "8381205df2ed454e9e4066b9184e6789"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/documents/27798f85-d17f-4618-b913-247a19b298d6",
+      "status": 200,
+      "request_id": "f5a403ceb87d4280926592c54f3c6853"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow/chat",
+      "status": 200,
+      "request_id": "bb06b9f07b7b4a07b31689474b7b68fa"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/documents/27798f85-d17f-4618-b913-247a19b298d6",
+      "status": 200,
+      "request_id": "d62369cd8aed45c4ac7d5b206a8ef54b"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 201,
+      "request_id": "c82748d30a824a6fa38f8687e3514a11"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow/chat",
+      "status": 200,
+      "request_id": "d341ce5d9fe04448bf3657c8dd4564c4"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 201,
+      "request_id": "e13b9633495f4c8aaded72f1aa525e08"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "status": 200,
+      "request_id": "d8f91fb43ee54ffe9ab6943347ab89b0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 201,
+      "request_id": "4fdc0ec4127d49e48d332711e0186276"
+    }
+  ],
+  "test_exit_code": 0,
+  "cleanup": {
+    "vite_stopped": true,
+    "api_stopped": true,
+    "temporary_store_removed": true
+  },
+  "versions": {
+    "fastapi": "0.141.1",
+    "chromadb": "1.5.9",
+    "requests": "2.34.2",
+    "node": "v26.3.0",
+    "playwright": "1.65.2"
+  },
+  "sha256": {
+    "scripts\\verify_v17_browser.py": "b26ff73360ce47581d9ef13127382a0a6fdd5ef7992b242b30c71a29cd2369bf",
+    "frontend\\tests\\real.spec.ts": "daaa155e85b37b643f639c3b86c1629640388780d56c3c571795969fddadf789",
+    "frontend\\package-lock.json": "9598d8fa8a8ff9e58fd50ab26858e0d821f5259c2080efb4beb318ce912b76da",
+    "frontend\\vite.config.ts": "31c1c1bd2d0919e7dfcca77d3262599e5fd83ba7ab0a74b895b4fe69136863a6",
+    "frontend\\playwright.config.ts": "708cce9bcd09474096ed74cc6bf4ab53a4306e33e97977c7444dbde4cd90ea00",
+    "frontend\\src\\api.test.ts": "5faf425f8ca5f2ca1f1d1c9a86a1229407437c3e223e38ac0b36be5cfbd665b4",
+    "frontend\\src\\api.ts": "f36ad8a1f31657ade7df6ad28d3d55b0f855aab42146d1e7b59080d3b53d093b",
+    "frontend\\src\\App.test.tsx": "d3d634b54b5de13dc543082b38752b91641c8ef7abbf3a02374a8ecd3b894ccc",
+    "frontend\\src\\App.tsx": "e5cbb208c9dc8160052c871b16246c60c25dcbc81eb49d2d6a21b0f857b81401",
+    "frontend\\src\\main.tsx": "4abfd500c49817f63375594415fb28894a7986e07aae01a712f455eeac3aefb3",
+    "frontend\\src\\session-list.test.ts": "1c2e93bb56cc36a870a651770c54a92dd66261b0392fecbb2fb962f2361376eb",
+    "frontend\\src\\session-list.ts": "3fe8c726a48ee79bfd77012e1659070d4eb317969329971d17facb1d267fc978",
+    "frontend\\src\\styles.css": "0e641eb4bbd82d71d7d799bfb5eaab9f31b8c4a163e6b32aa5154e1e13201d93",
+    "frontend\\src\\test-setup.ts": "ace51ddf220516380965ca2e146ee99b1024f32578c033689c32f834de4baab0",
+    "frontend\\src\\types.ts": "3a8d0192f3e14012f50f9c9a99013922854798f19f398a1fbc7b5ac6209e316a"
+  },
+  "source_head": "6cbebf62ffc237f933b06849e8f53c5925938bf4",
+  "source_dirty": true,
+  "real_preflight": {
+    "chat_model": "gemma4:e2b",
+    "embedding_model": "bge-m3",
+    "models_present": true,
+    "downloads": false
+  },
+  "openapi_paths": [
+    "/chat",
+    "/documents",
+    "/documents/{document_id}",
+    "/health",
+    "/sessions",
+    "/sessions/{session_id}",
+    "/workflow/chat"
+  ],
+  "test_stats": {
+    "startTime": "2026-12-07T02:07:50.653Z",
+    "duration": 27124.979,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "artifacts": "C:\\Users\\lenovo\\.codex\\.chatgpt-projects\\g-p-6a9c0574f0648191afc307eb07a1456b\\KnowledgePilot-v17\\docs\\engineering\\v1.7-browser-real-artifacts"
+}
