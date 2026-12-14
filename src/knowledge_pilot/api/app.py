@@ -1,7 +1,7 @@
 """FastAPI routes for KnowledgePilot V1.1.
 
 Routes use the API service layer to access the existing Agent and document
-capabilities. Importing the service layer initializes the Chroma collection.
+capabilities. Importing the service layer selects the configured vector store.
 """
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from knowledge_pilot.config import LOG_LEVEL

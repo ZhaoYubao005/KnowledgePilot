@@ -2,14 +2,29 @@
 from knowledge_pilot.config import SYSTEM_PROMPT, DATA_DIR
 from knowledge_pilot.errors import InputError
 from knowledge_pilot.llm.ollama_client import chat_with_ollama
-from knowledge_pilot.vector_store.chroma_store import (
+from knowledge_pilot.vector_store.runtime import (
     collection,
     ingest_document,
     delete_document,
     update_document,
 )
 import uuid
+from functools import wraps
 from pathlib import Path
+from threading import Lock
+
+
+# The supported single API process also writes local files. Keep those changes
+# serialized with the model call and database write, including failure recovery.
+_write_locks = tuple(Lock() for _ in range(64))
+
+
+def _serialize_write(operation):
+    @wraps(operation)
+    def locked(document_id, *args, **kwargs):
+        with _write_locks[hash(document_id) % len(_write_locks)]:
+            return operation(document_id, *args, **kwargs)
+    return locked
 
 def chat_service(query: str, max_steps: int = 5):
     messages = [
@@ -97,6 +112,9 @@ def list_documents():
         documents[document_id]["chunk_count"] += 1
 
     return list(documents.values())
+
+
+@_serialize_write
 def delete_document_service(document_id: str):
     result = collection.get(
         where={
@@ -131,6 +149,9 @@ def delete_document_service(document_id: str):
         "document_id": document_id,
         "status": "deleted",
     }
+
+
+@_serialize_write
 def update_document_service(
     document_id: str,
     filename: str,

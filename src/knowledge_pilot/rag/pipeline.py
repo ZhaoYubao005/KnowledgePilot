@@ -1,4 +1,4 @@
-from knowledge_pilot.vector_store.chroma_store import search, collection
+from knowledge_pilot.vector_store.runtime import search, collection
 from knowledge_pilot.rag.prompt_builder import build_prompt, build_context
 from knowledge_pilot.llm.ollama_client import chat_with_ollama
 from knowledge_pilot.config import SYSTEM_PROMPT

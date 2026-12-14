@@ -1,4 +1,4 @@
-from knowledge_pilot.vector_store.chroma_store import collection, search
+from knowledge_pilot.vector_store.runtime import collection, search
 
 
 def search_knowledge_base(query, top_k=3, document_id=None):

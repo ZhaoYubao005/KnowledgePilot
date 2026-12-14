@@ -1,5 +1,13 @@
 # KnowledgePilot
 
+## PostgreSQL 向量检索与 pgai 文档处理
+
+基于 V1.7.0 的可选后端。上传或更新 TXT 时按段落、中文标点和长度递归分块，由本地 Ollama 的 bge-m3 生成 1024 维向量，使用 pgvector 做余弦检索。可选择应用同步处理或由 pgai Vectorizer Worker 消费数据库队列。只有整份文档验证通过后才替换旧索引。默认仍使用 Chroma，会话继续保存在 SQLite。
+
+[安装、切换与回退](docs/deployment/pgvector-pgai.md) · [16 条问题的逐题检索对比](docs/evaluation/pgvector-documents.json)
+
+下文保留各历史版本的验收说明，版本状态和测试数字对应各自的检查时间。
+
 KnowledgePilot 是一个用于学习和实践大语言模型应用开发的本地项目。项目从本地 Ollama 对话逐步扩展到文档检索、RAG、Tool Calling 和受控 Agent Loop，并保持每个版本的能力边界清晰、可验证。
 
 ## V1.4 发布候选工程集成（等待人工审查）

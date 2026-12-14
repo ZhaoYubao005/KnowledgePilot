@@ -1,0 +1,543 @@
+{
+  "scope": "Document relevance over top 3 chunks; incompatible with original chunk metrics.",
+  "timing": "Dense (pooled PostgreSQL), BM25 and RRF; excludes embedding and indexing.",
+  "model": "bge-m3:latest",
+  "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "queries": 16,
+  "branch_k": 5,
+  "rrf_constant": 60,
+  "summary": {
+    "chroma_fixed": {
+      "chunks": 19,
+      "document_hit@3": 1,
+      "document_mrr@3": 1.0,
+      "document_recall@3": 0.8145833333333333,
+      "median_retrieval_ms": 2.0025,
+      "mean_retrieval_ms": 3.0683124999999998
+    },
+    "pgvector_pgai": {
+      "chunks": 19,
+      "document_hit@3": 1,
+      "document_mrr@3": 1.0,
+      "document_recall@3": 0.8666666666666667,
+      "median_retrieval_ms": 2.0205,
+      "mean_retrieval_ms": 2.14175
+    }
+  },
+  "cases": {
+    "chroma_fixed": [
+      {
+        "case": "rag_001",
+        "documents": [
+          "eval_rag",
+          "eval_rag",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.5,
+        "retrieval_ms": 17.538
+      },
+      {
+        "case": "rag_002",
+        "documents": [
+          "eval_rag",
+          "eval_tools",
+          "eval_memory"
+        ],
+        "relevant": [
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 4.326
+      },
+      {
+        "case": "rag_003",
+        "documents": [
+          "eval_tools",
+          "eval_agent",
+          "eval_tools"
+        ],
+        "relevant": [
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.526
+      },
+      {
+        "case": "rag_004",
+        "documents": [
+          "eval_api",
+          "eval_agent",
+          "eval_api"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_api",
+          "eval_memory"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.6666666666666666,
+        "retrieval_ms": 1.955
+      },
+      {
+        "case": "rag_005",
+        "documents": [
+          "eval_memory",
+          "eval_agent",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_api",
+          "eval_memory"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.6666666666666666,
+        "retrieval_ms": 1.687
+      },
+      {
+        "case": "rag_006",
+        "documents": [
+          "eval_engineering",
+          "eval_engineering",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_engineering"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.496
+      },
+      {
+        "case": "rag_007",
+        "documents": [
+          "eval_agent",
+          "eval_agent",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_api",
+          "eval_memory",
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.2,
+        "retrieval_ms": 2.081
+      },
+      {
+        "case": "rag_008",
+        "documents": [
+          "eval_agent",
+          "eval_agent",
+          "eval_tools"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 2.641
+      },
+      {
+        "case": "rag_009",
+        "documents": [
+          "eval_rag",
+          "eval_rag",
+          "eval_tools"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_engineering",
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.5,
+        "retrieval_ms": 2.135
+      },
+      {
+        "case": "rag_010",
+        "documents": [
+          "eval_engineering",
+          "eval_engineering",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_engineering",
+          "eval_rag"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.5,
+        "retrieval_ms": 2.05
+      },
+      {
+        "case": "rag_011",
+        "documents": [
+          "eval_agent",
+          "eval_agent",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_agent"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.619
+      },
+      {
+        "case": "rag_012",
+        "documents": [
+          "eval_agent",
+          "eval_agent",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_agent"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 2.065
+      },
+      {
+        "case": "rag_013",
+        "documents": [
+          "eval_agent",
+          "eval_api",
+          "eval_rag"
+        ],
+        "relevant": [
+          "eval_agent"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.684
+      },
+      {
+        "case": "rag_014",
+        "documents": [
+          "eval_rag",
+          "eval_rag",
+          "eval_api"
+        ],
+        "relevant": [
+          "eval_rag"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.409
+      },
+      {
+        "case": "rag_015",
+        "documents": [
+          "eval_engineering",
+          "eval_engineering",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_engineering"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.615
+      },
+      {
+        "case": "rag_016",
+        "documents": [
+          "eval_rag",
+          "eval_rag",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_rag"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 3.266
+      }
+    ],
+    "pgvector_pgai": [
+      {
+        "case": "rag_001",
+        "documents": [
+          "eval_rag",
+          "eval_agent",
+          "eval_tools"
+        ],
+        "relevant": [
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 4.044
+      },
+      {
+        "case": "rag_002",
+        "documents": [
+          "eval_rag",
+          "eval_tools",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 2.034
+      },
+      {
+        "case": "rag_003",
+        "documents": [
+          "eval_tools",
+          "eval_agent",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 2.175
+      },
+      {
+        "case": "rag_004",
+        "documents": [
+          "eval_agent",
+          "eval_api",
+          "eval_memory"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_api",
+          "eval_memory"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.577
+      },
+      {
+        "case": "rag_005",
+        "documents": [
+          "eval_agent",
+          "eval_memory",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_api",
+          "eval_memory"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.6666666666666666,
+        "retrieval_ms": 1.805
+      },
+      {
+        "case": "rag_006",
+        "documents": [
+          "eval_engineering",
+          "eval_engineering",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_engineering"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 2.515
+      },
+      {
+        "case": "rag_007",
+        "documents": [
+          "eval_agent",
+          "eval_agent",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_api",
+          "eval_memory",
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.2,
+        "retrieval_ms": 2.007
+      },
+      {
+        "case": "rag_008",
+        "documents": [
+          "eval_tools",
+          "eval_agent",
+          "eval_agent"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 2.427
+      },
+      {
+        "case": "rag_009",
+        "documents": [
+          "eval_rag",
+          "eval_rag",
+          "eval_tools"
+        ],
+        "relevant": [
+          "eval_agent",
+          "eval_engineering",
+          "eval_rag",
+          "eval_tools"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.5,
+        "retrieval_ms": 2.083
+      },
+      {
+        "case": "rag_010",
+        "documents": [
+          "eval_engineering",
+          "eval_engineering",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_engineering",
+          "eval_rag"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 0.5,
+        "retrieval_ms": 2.054
+      },
+      {
+        "case": "rag_011",
+        "documents": [
+          "eval_agent",
+          "eval_agent",
+          "eval_tools"
+        ],
+        "relevant": [
+          "eval_agent"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.475
+      },
+      {
+        "case": "rag_012",
+        "documents": [
+          "eval_agent",
+          "eval_agent",
+          "eval_tools"
+        ],
+        "relevant": [
+          "eval_agent"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 3.049
+      },
+      {
+        "case": "rag_013",
+        "documents": [
+          "eval_agent",
+          "eval_api",
+          "eval_rag"
+        ],
+        "relevant": [
+          "eval_agent"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.803
+      },
+      {
+        "case": "rag_014",
+        "documents": [
+          "eval_rag",
+          "eval_rag",
+          "eval_api"
+        ],
+        "relevant": [
+          "eval_rag"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.577
+      },
+      {
+        "case": "rag_015",
+        "documents": [
+          "eval_engineering",
+          "eval_engineering",
+          "eval_rag"
+        ],
+        "relevant": [
+          "eval_engineering"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.898
+      },
+      {
+        "case": "rag_016",
+        "documents": [
+          "eval_rag",
+          "eval_engineering",
+          "eval_engineering"
+        ],
+        "relevant": [
+          "eval_rag"
+        ],
+        "hit": 1,
+        "rr": 1.0,
+        "recall": 1.0,
+        "retrieval_ms": 1.745
+      }
+    ]
+  }
+}

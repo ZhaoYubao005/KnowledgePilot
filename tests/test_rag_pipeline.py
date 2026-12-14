@@ -29,7 +29,7 @@ class RagPipelineTests(unittest.TestCase):
         )
 
         fake_chroma_store = types.ModuleType(
-            "knowledge_pilot.vector_store.chroma_store"
+            "knowledge_pilot.vector_store.runtime"
         )
         fake_chroma_store.collection = self.collection
         fake_chroma_store.search = self.search
@@ -42,7 +42,7 @@ class RagPipelineTests(unittest.TestCase):
         self.module_patch = patch.dict(
             sys.modules,
             {
-                "knowledge_pilot.vector_store.chroma_store": (
+                "knowledge_pilot.vector_store.runtime": (
                     fake_chroma_store
                 ),
                 "knowledge_pilot.llm.ollama_client": fake_ollama_client,
