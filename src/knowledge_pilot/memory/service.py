@@ -1,4 +1,8 @@
 """Session boundary: snapshot -> bounded messages -> inference -> CAS commit."""
+import os
+from knowledge_pilot.errors import ConfigurationError
+from knowledge_pilot.vector_store.postgres import backend_name, database_url
+from .postgres import PostgresSessionStore
 from knowledge_pilot.config import DATA_DIR, SYSTEM_PROMPT
 from knowledge_pilot.runtime_settings import bounded_integer
 from knowledge_pilot.memory.store import SessionStore
@@ -6,7 +10,13 @@ from knowledge_pilot.memory.context import history_messages
 
 
 def get_session_store() -> SessionStore:
-    return SessionStore(DATA_DIR / 'sessions.sqlite3',
+    default = 'postgres' if backend_name() == 'pgvector' else 'sqlite'
+    backend = os.getenv('KP_SESSION_BACKEND', default).strip().lower()
+    if backend not in ('postgres', 'sqlite'):
+        raise ConfigurationError('KP_SESSION_BACKEND must be postgres or sqlite')
+    store, target = ((PostgresSessionStore, database_url()) if backend == 'postgres'
+                     else (SessionStore, DATA_DIR / 'sessions.sqlite3'))
+    return store(target,
         max_turns=bounded_integer('KP_SESSION_MAX_TURNS', 10, 1, 100),
         max_chars=bounded_integer('KP_SESSION_MAX_CHARS', 12000, 256, 100000))
 

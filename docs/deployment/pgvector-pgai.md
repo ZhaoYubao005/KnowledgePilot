@@ -1,6 +1,12 @@
 # KnowledgePilot 的 PostgreSQL 向量后端
 
-默认运行方式无需数据库。选择 `KP_VECTOR_BACKEND=pgvector` 后，文档 API、RAG 和知识库工具共用 PostgreSQL 检索。原有 Chroma 专用评测入口继续直接打开 Chroma。会话仍由 SQLite 管理。
+默认运行方式无需数据库。选择 `KP_VECTOR_BACKEND=pgvector` 后，文档 API、RAG 和知识库工具共用 PostgreSQL 检索。原有 Chroma 专用评测入口继续直接打开 Chroma。pgvector 模式的会话默认保存到同一 PostgreSQL 实例的 public.kp_sessions 表。
+
+## 会话存储与切换
+
+Chroma 模式默认沿用本地 SQLite。可显式设置 KP_SESSION_BACKEND 为 postgres 或 sqlite 独立选择。postgres 复用 KP_POSTGRES_DSN 和 postgres 可选依赖，首次连接需允许建表。使用独立数据库隔离实例。切换前停止写入并备份数据目录与数据库。旧会话不会自动复制，切回原配置可访问原会话。数据库故障时不会自动切换存储。
+
+会话按完整问答轮次保存为 JSONB，推理期间不持有数据库锁。写入时以会话 ID 和读取时的版本号为条件更新，清空也递增版本，避免迟到的回答覆盖新内容。设置 KP_TEST_POSTGRES_DSN 指向一次性测试库后运行 python -m pytest tests/test_postgres_sessions.py。
 
 ## 本地运行
 

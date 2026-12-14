@@ -2,7 +2,7 @@
 
 ## PostgreSQL 向量检索与 pgai 文档处理
 
-基于 V1.7.0 的可选后端。上传或更新 TXT 时按段落、中文标点和长度递归分块，由本地 Ollama 的 bge-m3 生成 1024 维向量，使用 pgvector 做余弦检索。可选择应用同步处理或由 pgai Vectorizer Worker 消费数据库队列。只有整份文档验证通过后才替换旧索引。默认仍使用 Chroma，会话继续保存在 SQLite。
+基于 V1.7.0 的可选后端。上传或更新 TXT 时按段落、中文标点和长度递归分块，由本地 Ollama 的 bge-m3 生成 1024 维向量，使用 pgvector 做余弦检索。可选择应用同步处理或由 pgai Vectorizer Worker 消费数据库队列。只有整份文档验证通过后才替换旧索引。默认仍使用 Chroma，pgvector 模式默认使用 PostgreSQL JSONB 保存多轮会话，以版本号条件更新防止并发覆盖。
 
 [安装、切换与回退](docs/deployment/pgvector-pgai.md) · [16 条问题的逐题检索对比](docs/evaluation/pgvector-documents.json)
 
